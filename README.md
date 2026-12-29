@@ -1,10 +1,14 @@
 # Sneaker House
 
-A responsive Vietnamese Nike sneaker storefront built with plain HTML, CSS, and JavaScript. No build step or dependencies are required.
+A responsive Vietnamese sneaker storefront built with plain HTML, CSS, and JavaScript. No build step, dependencies, or third-party assets are required.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this directory with any static file server.
+Open `index.html` in a browser, or serve this directory with any static file server, for example:
+
+```sh
+python3 -m http.server 8000
+```
 
 ## Included
 
@@ -12,6 +16,6 @@ Open `index.html` in a browser, or serve this directory with any static file ser
 - Product details and size selection
 - Shopping cart with quantity controls and browser storage
 - Demo checkout form and order confirmation
-- Responsive layout for mobile and desktop
+- Locally rendered sneaker illustrations and responsive layout for mobile and desktop
 
 Product availability, prices, imagery, and checkout are sample storefront content. Orders are not transmitted to a server.

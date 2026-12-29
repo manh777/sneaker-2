@@ -6,9 +6,7 @@
     <meta name="theme-color" content="#f5f4f0">
     <meta name="description" content="Khám phá những mẫu sneaker Nike nổi bật tại Sneaker House. Chọn đôi giày phù hợp với phong cách của bạn.">
     <title>Sneaker House — Chọn chất riêng, bước tự tin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23c94b34'/%3E%3Cpath d='M8 25c7-1 10-10 13-10s5 8 12 9v5H8z' fill='white'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
@@ -45,7 +43,7 @@
         </div>
         <div class="hero-art" role="img" aria-label="Đôi sneaker Nike đỏ nổi bật">
           <div class="hero-orbit"></div>
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Sneaker thể thao đỏ trên nền sáng">
+          <span class="hero-art-illustration" id="hero-art-illustration" aria-hidden="true"></span>
           <div class="hero-sticker">JUST<br><strong>MOVE</strong><span>NIKE EDITION</span></div>
           <div class="hero-caption">AIR MAX<br><span>ICONIC SINCE '87</span></div>
         </div>
@@ -122,7 +120,7 @@
       <p class="checkout-caption">Đặt hàng demo — thông tin của bạn không được gửi đi.</p>
       <form id="checkout-form">
         <label>Họ và tên<input name="name" autocomplete="name" required minlength="2" placeholder="Nguyễn Văn A"></label>
-        <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+() .-]{9,16}" placeholder="090 123 4567"></label>
+        <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\) .\-]{9,16}" placeholder="090 123 4567"></label>
         <label>Địa chỉ nhận hàng<textarea name="address" autocomplete="street-address" required minlength="8" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea></label>
         <label>Phương thức thanh toán<select name="payment"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản (demo)</option></select></label>
         <div class="checkout-total"><span>Tổng đơn hàng</span><strong id="checkout-total">0₫</strong></div>

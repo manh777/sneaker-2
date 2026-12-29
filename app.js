@@ -7,7 +7,8 @@ const products = [
     price: 3290000,
     color: "Trắng / Đỏ / Đen",
     badge: "BÁN CHẠY",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    artColor: "#c94b34",
+    artSole: "#f6f1e7",
     description: "Thiết kế Air Max kinh điển kết hợp đệm khí êm ái, sẵn sàng cho mọi nhịp sống thành phố."
   },
   {
@@ -18,7 +19,8 @@ const products = [
     price: 2929000,
     color: "Trắng / Trắng",
     badge: "ICONIC",
-    image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+    artColor: "#c9c4b8",
+    artSole: "#f7f5ef",
     description: "Phom dáng bóng rổ biểu tượng với phần upper da bền bỉ và đế Air mềm mại."
   },
   {
@@ -29,7 +31,8 @@ const products = [
     price: 4599000,
     color: "Đen / Xám",
     badge: "MỚI",
-    image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
+    artColor: "#55595a",
+    artSole: "#d9d8d1",
     description: "Công nghệ đệm Dynamic Air mang lại cảm giác linh hoạt trong từng bước chuyển động."
   },
   {
@@ -40,7 +43,8 @@ const products = [
     price: 2799000,
     color: "Xanh / Trắng",
     badge: "",
-    image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+    artColor: "#4b8e9c",
+    artSole: "#f5f2e9",
     description: "Lấy cảm hứng từ sân bóng rổ thập niên 80, dễ dàng phối cùng những outfit hằng ngày."
   },
   {
@@ -51,7 +55,8 @@ const products = [
     price: 3699000,
     color: "Trắng / Xanh",
     badge: "CHẠY BỘ",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80&sat=-35",
+    artColor: "#92a9ad",
+    artSole: "#f7f5ef",
     description: "Đôi giày chạy bộ đáng tin cậy với lớp đệm đàn hồi, phù hợp cho những buổi chạy mỗi ngày."
   },
   {
@@ -62,7 +67,8 @@ const products = [
     price: 3299000,
     color: "Đỏ / Đen / Trắng",
     badge: "",
-    image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80&sat=-50",
+    artColor: "#9b3432",
+    artSole: "#f3eee6",
     description: "Di sản bóng rổ trong phom dáng cổ thấp linh hoạt, điểm nhấn cho phong cách riêng."
   },
   {
@@ -73,7 +79,8 @@ const products = [
     price: 2599000,
     color: "Trắng / Đen",
     badge: "",
-    image: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80",
+    artColor: "#4b4d4b",
+    artSole: "#f4f1e9",
     description: "Phong cách bóng rổ vintage với phần cổ cao đặc trưng và chất liệu bền bỉ."
   },
   {
@@ -84,7 +91,8 @@ const products = [
     price: 2499000,
     color: "Kem / Nâu",
     badge: "GIÁ TỐT",
-    image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=800&q=80",
+    artColor: "#ae9579",
+    artSole: "#f5f1e8",
     description: "Đường nét Air Max cổ điển được làm mới để tạo cảm giác thoải mái và nổi bật."
   }
 ];
@@ -105,6 +113,17 @@ let selectedProductId = null;
 let selectedSize = null;
 let cart = loadCart();
 let toastTimer;
+
+function sneakerArtwork(color, sole) {
+  return `<svg viewBox="0 0 600 420" role="presentation" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="300" cy="337" rx="205" ry="24" fill="#20211f" opacity=".09"/>
+    <path d="M92 274c49-8 92-36 130-83l46-58c12-15 29-14 40 2l51 72c24 33 63 48 112 57 34 6 54 22 54 43v14H115c-24 0-40-12-40-27 0-9 6-16 17-20Z" fill="${color}" stroke="#292a27" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M78 306h447c-4 23-22 35-51 35H113c-23 0-37-12-35-35Z" fill="${sole}" stroke="#292a27" stroke-width="7" stroke-linejoin="round"/>
+    <path d="m245 222 62 8m-76 9 66 8m-81 9 67 8" fill="none" stroke="#f8f6f0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M121 271c36 0 69-22 98-55m147-7c20 27 46 43 79 50" fill="none" stroke="#292a27" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+    <path d="M102 323h408" stroke="#292a27" stroke-width="4" opacity=".3"/>
+  </svg>`;
+}
 
 function loadCart() {
   try {
@@ -145,7 +164,7 @@ function renderProducts() {
   grid.innerHTML = visibleProducts.map((product) => `
     <article class="product-card">
       <div class="product-image-wrap" data-open-product="${product.id}" tabindex="0" role="button" aria-label="Xem ${product.name}">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <span class="product-art-fallback" aria-hidden="true">${sneakerArtwork(product.artColor, product.artSole)}</span>
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
         <button class="product-open" data-open-product="${product.id}" aria-label="Xem chi tiết ${product.name}">↗</button>
       </div>
@@ -206,7 +225,7 @@ function renderCart() {
   document.querySelector("#cart-items").innerHTML = cart.map((item) => {
     const product = products.find((entry) => entry.id === item.id);
     return `<article class="cart-item">
-      <img src="${product.image}" alt="">
+      <div class="cart-item-art" aria-hidden="true">${sneakerArtwork(product.artColor, product.artSole)}</div>
       <div class="cart-item-main"><h3>${product.name}</h3><p>Size ${item.size}</p>
         <div class="quantity-control" aria-label="Số lượng ${product.name}">
           <button data-cart-action="decrease" data-cart-key="${item.id}-${item.size}" aria-label="Giảm số lượng">−</button>
@@ -229,7 +248,7 @@ function openProduct(productId) {
   selectedProductId = product.id;
   selectedSize = null;
   document.querySelector("#dialog-product").innerHTML = `
-    <img src="${product.image}" alt="${product.name}">
+    <div class="dialog-product-art" aria-hidden="true">${sneakerArtwork(product.artColor, product.artSole)}</div>
     <div class="dialog-product-info">
       <p class="eyebrow">${product.categoryLabel.toUpperCase()}${product.badge ? ` · ${product.badge}` : ""}</p>
       <h2>${product.name}</h2><p class="dialog-price">${money.format(product.price)}</p>
@@ -351,3 +370,4 @@ document.addEventListener("keydown", (event) => {
 
 renderProducts();
 renderCart();
+document.querySelector("#hero-art-illustration").innerHTML = sneakerArtwork("#c94b34", "#f6f1e7");
