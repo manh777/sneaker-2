@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Khám phá những mẫu sneaker Nike nổi bật tại Sneaker House. Chọn đôi giày phù hợp với phong cách của bạn.">
+    <title>Sneaker House — Chọn chất riêng, bước tự tin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">FREESHIP cho đơn hàng từ 1.500.000₫ <span>·</span> Đổi size trong 7 ngày</div>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Sneaker House - Trang chủ">SNEAKER<span>HOUSE</span><i>.</i></a>
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="#products" data-nav-category="all">Tất cả</a>
+        <a href="#products" data-nav-category="running">Chạy bộ</a>
+        <a href="#products" data-nav-category="lifestyle">Lifestyle</a>
+        <a href="#products" data-nav-category="basketball">Bóng rổ</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search-box" for="search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="search-input" type="search" placeholder="Tìm sneaker..." autocomplete="off">
+        </label>
+        <button class="cart-trigger" id="cart-open" aria-label="Mở giỏ hàng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span>Giỏ hàng</span><b id="cart-count">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> BỘ SƯU TẬP MỚI</p>
+          <h1>Mỗi bước đi,<br>một <em>chất riêng.</em></h1>
+          <p class="hero-description">Khám phá những thiết kế Nike mang dấu ấn của bạn — từ đường chạy đến nhịp sống thành phố.</p>
+          <a class="button button-dark" href="#products">Khám phá bộ sưu tập <span>↗</span></a>
+          <div class="hero-note"><strong>01 / 03</strong><span>Phong cách bắt đầu từ đôi chân</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Đôi sneaker Nike đỏ nổi bật">
+          <div class="hero-orbit"></div>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Sneaker thể thao đỏ trên nền sáng">
+          <div class="hero-sticker">JUST<br><strong>MOVE</strong><span>NIKE EDITION</span></div>
+          <div class="hero-caption">AIR MAX<br><span>ICONIC SINCE '87</span></div>
+        </div>
+        <div class="hero-side-label">SNEAKER HOUSE — YOUR EVERYDAY PAIR</div>
+      </section>
+
+      <section class="benefits" aria-label="Quyền lợi mua hàng">
+        <div><span class="benefit-icon">✳</span><p><strong>Hàng chính hãng</strong><small>Cam kết nguồn gốc rõ ràng</small></p></div>
+        <div><span class="benefit-icon">↗</span><p><strong>Giao hàng toàn quốc</strong><small>Nhận hàng trong 2–5 ngày</small></p></div>
+        <div><span class="benefit-icon">↺</span><p><strong>Đổi size dễ dàng</strong><small>Hỗ trợ đổi size trong 7 ngày</small></p></div>
+        <div><span class="benefit-icon">♡</span><p><strong>Tư vấn tận tâm</strong><small>Luôn sẵn sàng giúp bạn</small></p></div>
+      </section>
+
+      <section class="catalog section-wrap" id="products">
+        <div class="section-heading">
+          <div><p class="eyebrow">TÌM ĐÔI GIÀY CỦA BẠN</p><h2>Sneaker <em>nổi bật</em></h2></div>
+          <p class="section-intro">Những lựa chọn được yêu thích, sẵn sàng đồng hành cùng bạn mỗi ngày.</p>
+        </div>
+        <div class="catalog-tools">
+          <div class="category-tabs" role="group" aria-label="Lọc theo danh mục">
+            <button class="category-tab active" data-category="all">Tất cả <span id="all-count"></span></button>
+            <button class="category-tab" data-category="running">Chạy bộ</button>
+            <button class="category-tab" data-category="lifestyle">Lifestyle</button>
+            <button class="category-tab" data-category="basketball">Bóng rổ</button>
+          </div>
+          <label class="sort-control">Sắp xếp
+            <select id="sort-select" aria-label="Sắp xếp sản phẩm">
+              <option value="featured">Nổi bật</option>
+              <option value="price-asc">Giá: thấp đến cao</option>
+              <option value="price-desc">Giá: cao đến thấp</option>
+              <option value="name">Tên sản phẩm</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Chưa tìm thấy sản phẩm phù hợp. Hãy thử từ khóa khác nhé.</p>
+        <p class="catalog-footnote">* Giá và tình trạng sản phẩm trên trang là thông tin minh họa.</p>
+      </section>
+
+      <section class="story-banner">
+        <div class="story-content"><p class="eyebrow">YOUR PACE. YOUR SPACE.</p><h2>Không cần theo kịp ai.<br>Chỉ cần <em>đúng nhịp của bạn.</em></h2><a href="#products">Tìm cảm hứng cho bước tiếp theo <span>↗</span></a></div>
+        <div class="story-number">JUST<br><strong>DO IT.</strong></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="#">SNEAKER<span>HOUSE</span><i>.</i></a>
+      <p>Chọn chất riêng, bước tự tin.</p>
+      <span>© 2026 Sneaker House · Cửa hàng minh họa, không liên kết với Nike.</span>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Giỏ hàng của bạn" aria-hidden="true">
+      <div class="drawer-header"><div><p class="eyebrow">SNEAKER HOUSE</p><h2>Giỏ hàng <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Đóng giỏ hàng">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>🛍</span><p>Giỏ hàng đang trống</p><button class="text-button" id="continue-shopping">Khám phá sneaker <span>↗</span></button></div>
+      <div class="cart-summary" id="cart-summary">
+        <div class="shipping-note" id="shipping-note"></div>
+        <div class="subtotal"><span>Tạm tính</span><strong id="cart-subtotal">0₫</strong></div>
+        <p>Phí vận chuyển sẽ được xác nhận khi đặt hàng.</p>
+        <button class="button button-dark checkout-button" id="checkout-open">Tiến hành đặt hàng <span>↗</span></button>
+      </div>
+    </aside>
+
+    <dialog class="product-dialog" id="product-dialog">
+      <button class="icon-button dialog-close" data-close-dialog aria-label="Đóng">×</button>
+      <div class="dialog-product" id="dialog-product"></div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkout-dialog">
+      <button class="icon-button dialog-close" data-close-dialog aria-label="Đóng">×</button>
+      <p class="eyebrow">BƯỚC CUỐI CÙNG</p>
+      <h2>Thông tin <em>giao hàng</em></h2>
+      <p class="checkout-caption">Đặt hàng demo — thông tin của bạn không được gửi đi.</p>
+      <form id="checkout-form">
+        <label>Họ và tên<input name="name" autocomplete="name" required minlength="2" placeholder="Nguyễn Văn A"></label>
+        <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+() .-]{9,16}" placeholder="090 123 4567"></label>
+        <label>Địa chỉ nhận hàng<textarea name="address" autocomplete="street-address" required minlength="8" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea></label>
+        <label>Phương thức thanh toán<select name="payment"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản (demo)</option></select></label>
+        <div class="checkout-total"><span>Tổng đơn hàng</span><strong id="checkout-total">0₫</strong></div>
+        <button class="button button-dark checkout-button" type="submit">Xác nhận đặt hàng <span>↗</span></button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
